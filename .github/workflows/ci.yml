@@ -1,0 +1,21 @@
+name: Validate Skill Bundle
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate frontmatter, links, evals & Zero-PII
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run deterministic skill bundle validator
+        run: python -B scripts/validate_skill.py .
