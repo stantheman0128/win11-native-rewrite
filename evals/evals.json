@@ -1,0 +1,83 @@
+{
+  "skill_name": "win11-native-rewrite",
+  "version": "1.1.0",
+  "trigger_evals": [
+    {
+      "id": "trig-pos-1",
+      "prompt": "Help me rewrite Windows 11 File Explorer's CabinetWClass window in Systems Rust using Direct2D 1.1, DXGI 1.2 Flip-Model, NtQueryDirectoryFileEx, and zero third-party crates.",
+      "should_trigger": true
+    },
+    {
+      "id": "trig-pos-2",
+      "prompt": "Audit our Win32 Rust app's SymFromAddrW SYMBOL_INFOW layout, NtQuerySystemInformation Vec<u64> alignment, and EnumServicesStatusExW trailing UTF-16 strict pointer provenance.",
+      "should_trigger": true
+    },
+    {
+      "id": "trig-pos-3",
+      "prompt": "Extract exact Segoe Fluent Icons PUA codepoints, XBF v2.1 streams, RT_MENU MENUEX layouts, and uncontaminated Light/Dark uxtheme.dll color tables from a stock Windows 11 inbox app.",
+      "should_trigger": true
+    },
+    {
+      "id": "trig-pos-4",
+      "prompt": "Design a 3-tier Windows commit-budget survival cascade (DXGI FlipDirtyGpu -> SoftwareGdiDc -> PureGdiLifeboat) that stays responsive inside an 8 MB Commit / 4 MB WS / 1% CPU JobObject.",
+      "should_trigger": true
+    },
+    {
+      "id": "trig-pos-5",
+      "prompt": "Verify our Windows 11 x64 Rust release executable has PE32+ DllCharacteristics 0xC160, Debug Directory Type 20 CETCOMPAT, Protected DACL IFEO installation, and symlink-safe config writes.",
+      "should_trigger": true
+    },
+    {
+      "id": "trig-neg-1",
+      "prompt": "Build a cross-platform desktop note-taking app with Tauri, React, and Tailwind CSS for Windows, macOS, and Linux.",
+      "should_trigger": false
+    },
+    {
+      "id": "trig-neg-2",
+      "prompt": "Write a high-throughput Linux epoll / io_uring HTTP proxy in Rust using tokio and hyper.",
+      "should_trigger": false
+    },
+    {
+      "id": "trig-neg-3",
+      "prompt": "Fix the CSS flexbox alignment in our Electron app's settings modal.",
+      "should_trigger": false
+    },
+    {
+      "id": "trig-neg-4",
+      "prompt": "Create a native macOS SwiftUI menu bar utility for monitoring battery health.",
+      "should_trigger": false
+    },
+    {
+      "id": "trig-neg-5",
+      "prompt": "Set up a Python FastAPI microservice with PostgreSQL and Docker Compose.",
+      "should_trigger": false
+    }
+  ],
+  "evals": [
+    {
+      "id": "behav-1",
+      "prompt": "We are implementing stack symbol resolution via SymFromAddrW in Rust on Windows 11 x64. What ABI struct layout, buffer size, and decoding pitfalls must we handle?",
+      "assertions": [
+        "Sets SYMBOL_INFOW_BASE_SIZE = 88 with compile-time assert offset_of!(SymbolInfoW, name) == 84",
+        "Uses full MAX_SYM_NAME (2000) buffer ([u16; 2001]) rather than [u16; 256] and clamps/scans for NUL to prevent CF_UNICODETEXT clipboard truncation",
+        "Serializes dbghelp.dll globally and avoids passing NULL for UserSearchPath"
+      ]
+    },
+    {
+      "id": "behav-2",
+      "prompt": "How should we safely slice UTF-16 service names returned by EnumServicesStatusExW and verify our release binary hardening in CI?",
+      "assertions": [
+        "Slices trailing UTF-16 string pool strictly over disjoint [headers_end..bytes) so no &[u16] aliases ENUM_SERVICE_STATUS_PROCESSW struct padding",
+        "Verifies PE32+ DllCharacteristics == 0xC160 and Debug Directory Type 20 CETCOMPAT via scripts/verify_win11_release.py"
+      ]
+    },
+    {
+      "id": "behav-3",
+      "prompt": "Why should we NOT copy Microsoft's generic rust-guidelines all.txt verbatim into a zero-dependency Win32 Direct2D desktop app?",
+      "assertions": [
+        "Explicitly excludes anyhow (M-APP-ERROR), Backtrace error structs, mimalloc, tracing, and blanket Send bounds (HWND/D2D/COM STA are intentionally !Send)",
+        "Recommends module-level #![forbid(unsafe_code)] on pure modules and #![deny(clippy::undocumented_unsafe_blocks)] on FFI boundaries"
+      ]
+    }
+  ]
+}
